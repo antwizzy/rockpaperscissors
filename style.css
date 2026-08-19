@@ -1,0 +1,28 @@
+@font-face {
+    font-family: 'Helvetica Now';
+    src: url(src/helvetica-now-text-regular.woff2);
+}
+
+body {
+    background-color: black;
+    margin: 0;
+    display: grid;
+    grid-template-rows: 1fr 1fr 1fr;
+    height: 100vh;
+    box-sizing: border-box;
+    font-family: 'Helvetica Now';
+    line-height: 1.5;
+    user-select: none;
+    gap: 1px;
+}
+
+h1 {
+    margin: 0;
+    font-weight: normal;
+    padding: 2rem;
+    background-color: gold;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
