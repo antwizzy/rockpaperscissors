@@ -10,8 +10,10 @@ function getCpuChoice(cpuChoice) {
     return cpuChoice
 }
 
+let r = 1
+
 function getHumanChoice(humanChoice) {
-    let choice = prompt("Shoot your shot.").toLowerCase()
+    let choice = prompt(`Round ${r}. Shoot your shot.`).toLowerCase()
     if (choice === "rock") {
         humanChoice = ("rock")
     } else if (choice === "paper") {
@@ -29,43 +31,49 @@ function playGame() {
     function playRound(humanChoice, cpuChoice) {
 
         if (humanChoice === "rock" && cpuChoice === "paper") {
-            cpuScore = cpuScore + 1
+            cpuScore++
             alert("Paper beats rock. CPU wins!")
         } else if (humanChoice === "paper" && cpuChoice === "rock") {
-            humanScore = humanScore + 1
+            humanScore++
             alert("Paper beats rock. You win!")
         } else if (humanChoice === "paper" && cpuChoice === "scissors") {
-            cpuScore = cpuScore + 1
+            cpuScore++
             alert("Scissors beats paper. CPU wins!")
         } else if (humanChoice === "scissors" && cpuChoice === "paper") {
-            humanScore = humanScore + 1
+            humanScore++
             alert("Scissors beats paper. You win!")
         } else if (humanChoice === "scissors" && cpuChoice === "rock") {
-            cpuScore = cpuScore + 1
+            cpuScore++
             alert("Rock beats scissors. CPU wins!")
         } else if (humanChoice === "rock" && cpuChoice === "scissors") {
-            humanScore = humanScore + 1
+            humanScore++
             alert("Rock beats scissors. You win!")
         } else if (humanChoice === cpuChoice) {
             alert("Tie!")
+        } else {
+            cpuScore++
+            alert("No choice inputted. CPU wins by default.")
         }
 
-        alert("You: " + humanScore + " | CPU: " + cpuScore)
+        alert(`You: ${humanScore} | CPU: ${cpuScore}`)
     }
 
     function compareScores() {
+        let finalMsg = `Final Score\nYou: ${humanScore} | CPU: ${cpuScore}.`
         if (humanScore > cpuScore) {
-            alert("Final Score\nYou: " + humanScore + " | CPU: " + cpuScore + "\nYay you won!")
+            alert(`${finalMsg}\nYay you won!`)
         } else if (cpuScore > humanScore) {
-            alert("Final Score\nYou: " + humanScore + " | CPU: " + cpuScore + "\nAww better luck next time!")
+            alert(`${finalMsg}\nBetter luck next time!`)
+        } else if (humanScore == cpuScore) {
+            alert(`${finalMsg}\nTie! Good game!`)
         }
     }
 
-    playRound(getHumanChoice(), getCpuChoice())
-    playRound(getHumanChoice(), getCpuChoice())
-    playRound(getHumanChoice(), getCpuChoice())
-    playRound(getHumanChoice(), getCpuChoice())
-    playRound(getHumanChoice(), getCpuChoice())
+    while (r <= 5) {
+        playRound(getHumanChoice(), getCpuChoice())
+        r++
+    }
+
     compareScores()
 }
 
